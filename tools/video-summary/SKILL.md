@@ -32,13 +32,10 @@ python3 --version
 
 ### 2. 直接抓取字幕
 
-使用随 skill 附带的脚本。将 `VIDEO_SUMMARY_SKILL_DIR` 替换为当前安装目录；常见位置是 `~/.codex/skills/video-summary` 或 `~/.claude/skills/video-summary`。
+使用随 skill 附带的脚本。将 `VIDEO_SUMMARY_SKILL_DIR` 设为当前加载的 `SKILL.md` 所在目录；本仓库链接后位于对应客户端的 `skills/tools/video-summary` 下。
 
 ```bash
-VIDEO_SUMMARY_SKILL_DIR="${VIDEO_SUMMARY_SKILL_DIR:-$HOME/.codex/skills/video-summary}"
-if [ ! -f "$VIDEO_SUMMARY_SKILL_DIR/scripts/fetch_subtitles.py" ] && [ -f "$HOME/.claude/skills/video-summary/scripts/fetch_subtitles.py" ]; then
-  VIDEO_SUMMARY_SKILL_DIR="$HOME/.claude/skills/video-summary"
-fi
+VIDEO_SUMMARY_SKILL_DIR="/当前加载的 skill 绝对路径/tools/video-summary"
 VIDEO_SUMMARY_OUT="$(mktemp -d "${TMPDIR:-/tmp}/video-summary.XXXXXX")"
 
 python3 "$VIDEO_SUMMARY_SKILL_DIR/scripts/fetch_subtitles.py" \
