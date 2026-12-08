@@ -8,6 +8,7 @@
 
 `who-ate-my-flops` 改编自 [OpenPerfAgent/who-ate-my-flops](https://github.com/OpenPerfAgent/who-ate-my-flops)，固定版本 `20577a5`；将 9 个流程整合为一个中文入口，保留上游工具、模板及 Apache-2.0 许可证。
 
+`obili-note` 改编自本地提供的 `ObiliNote_skill` 分享包，保留媒体、归档和回滚工具，适配本仓库目录与运行环境；详见 [来源与适配](./tools/obili-note/CREDITS.md)。
 
 ### 工程
 
@@ -21,7 +22,7 @@
 - **[improve-codebase-architecture](./engineering/improve-codebase-architecture/SKILL.md)** - 扫描代码库，找出将浅模块加深的架构机会，并生成可视化报告。
 - **[to-spec](./engineering/to-spec/SKILL.md)** - 把已有对话综合成 spec，并发布到 issue tracker。
 - **[to-tickets](./engineering/to-tickets/SKILL.md)** - 把计划或 spec 拆成可独立交付的 tracer-bullet tickets，标注阻塞关系。
-- **[implement](./engineering/implement/SKILL.md)** - 根据 spec 或 tickets 实现功能，结合 TDD，完成后做 code review 并提交。
+- **[implement](./engineering/implement/SKILL.md)** - 根据 spec 或 tickets 实现功能，结合 TDD，完成后先提交，再做 code review 并提交修复。
 - **[implement-spec](./engineering/implement-spec/SKILL.md)** - 在集成分支上协调子代理，实现整份 spec 的 tickets。
 - **[retro](./engineering/retro/SKILL.md)** - 复盘编码会话，提出改善代理工作环境的建议。
 - **[wayfinder](./engineering/wayfinder/SKILL.md)** - 为大于单次会话容量的大型工作建立决策地图，逐项解决前置决策。
@@ -56,6 +57,7 @@
 ### 工具
 
 - **[video-summary](./tools/video-summary/SKILL.md)** - 获取 YouTube 或 B 站视频的已有字幕，生成带时间戳的中文总结。
+- **[obili-note](./tools/obili-note/SKILL.md)** - 将 B 站视频、合集或收藏夹截图整理为 Obsidian 图文笔记，支持筛选、目录推荐、去重和回滚。
 
 ### 开发中
 

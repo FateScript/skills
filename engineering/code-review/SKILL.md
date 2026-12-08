@@ -3,12 +3,12 @@ name: code-review
 description: 从一个固定点（commit、branch、tag 或 merge-base）开始，沿两个维度审查变更——Standards（代码是否遵循本仓库已记录的编码标准？）和 Spec（代码是否符合原始 issue/spec 的要求？）。在并行 sub-agent 中运行两项审查，并将结果并列报告。用于用户想要审查 branch、PR、进行中的变更，或要求“review since X”时。
 ---
 
-沿两个维度审查用户提供的固定点与 `HEAD` 之间的 diff：
+沿两个维度审查自用户提供的固定点以来的变更，包括未提交的修改和未跟踪文件：
 
 - **Standards**——代码是否符合本仓库已记录的编码标准？
 - **Spec**——代码是否忠实实现了原始 issue / spec？
 
-分别由两个**并行 sub-agent** 审查这两个维度，避免相互影响判断；随后由本技能汇总审查结果。
+分别由两个**并行 sub-agent** 审查这两个维度，避免相互影响判断；随后由本技能汇总审查结果。每个 sub-agent 都使用全新的上下文窗口。
 
 issue tracker 应当已经提供给你。如果没有提供 tracker 配置，请让用户运行 `/setup-matt-pocock-skills`。
 
@@ -18,9 +18,9 @@ issue tracker 应当已经提供给你。如果没有提供 tracker 配置，请
 
 用户指定的任何内容都是固定点——commit SHA、branch 名称、tag、`main`、`HEAD~5` 等。如果用户没有指定，就询问。
 
-一次性确定并记录本次审查使用的 diff 命令：`git diff <fixed-point>...HEAD`（使用 three-dot，因此比较基准是 merge-base）。同时通过 `git log <fixed-point>..HEAD --oneline` 记录 commit 列表。
+一次性确定并记录本次审查使用的命令：`git diff --merge-base <fixed-point>`（从 merge-base 比较到当前工作区，包含已提交、已暂存和未暂存的修改），再用 `git ls-files --others --exclude-standard` 列出未跟踪文件并读取其内容。同时通过 `git log <fixed-point>..HEAD --oneline` 记录 commit 列表。
 
-继续之前，先确认固定点可以解析（`git rev-parse <fixed-point>`），并且 diff 非空。发现 ref 无效或 diff 为空时，应在此处报告并停止，避免两个 sub-agent 启动后才发现问题。
+继续之前，先确认固定点可以解析（`git rev-parse <fixed-point>`），并且 diff 或未跟踪文件列表至少一项非空。发现 ref 无效或两者都为空时，应在此处报告并停止，避免两个 sub-agent 启动后才发现问题。
 
 ### 2. 确定规格来源
 
@@ -61,13 +61,13 @@ issue tracker 应当已经提供给你。如果没有提供 tracker 配置，请
 
 **Standards sub-agent 的 prompt**——包含：
 
-- 完整的 diff 命令和 commit 列表。
+- 完整的 diff 命令、未跟踪文件列表命令和 commit 列表。
 - 步骤 3 中找到的 standards-source 文件列表，**再加上完整粘贴的步骤 3 坏味道基线**——sub-agent 无法通过其他方式获得它。
 - 任务说明：“按相关文件/hunk 报告：(a) diff 中每一处违反已记录标准的位置，并引用相应标准（文件 + 规则）；(b) 发现的所有基线 smell，写明名称并引用对应 hunk。区分硬性违规与判断性意见——违反已记录标准可以是硬性违规，但基线 smell 始终只是判断性意见，而且已记录的仓库标准优先于基线。跳过工具已经强制检查的内容。控制在 400 字以内。”
 
 **Spec sub-agent 的 prompt**——包含：
 
-- diff 命令和 commit 列表。
+- diff 命令、未跟踪文件列表命令和 commit 列表。
 - spec 的路径或已获取的内容。
 - 任务说明：“报告：(a) spec 要求但缺失或只完成一部分的需求；(b) diff 中未被要求的行为（scope creep）；(c) 看起来已经实现、但实现方式似乎有误的需求。每项发现都要引用对应的 spec 行。控制在 400 字以内。”
 
